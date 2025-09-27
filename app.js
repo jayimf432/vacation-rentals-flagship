@@ -36,7 +36,7 @@ const rewriteUnsupportedBrowerMethods = (req, res, next) => {
 // Setup session middleware
 app.use(session({
     name: 'sessions',
-    secret: 'I have three german shephards and a labrador back home',
+    secret: process.env.SESSION_SECRET || 'demo-session-secret-change-in-production',
     resave: false,
     saveUninitialized: true
   }));
