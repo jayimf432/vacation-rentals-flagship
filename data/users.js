@@ -59,7 +59,13 @@ let exportedFunctions = {
         role: role.trim(),
       };
         
-        const newInsertInformation = await userCollection.insertOne(newUser);
+        let newInsertInformation;
+        try {
+          newInsertInformation = await userCollection.insertOne(newUser);
+        } catch (e) {
+          if (e.code === 11000) throw 'Email or Phone Number already exists';
+          throw e;
+        }
         if(!newInsertInformation.insertedId) throw "Insertion Failed";
         return await this.getUserById(newInsertInformation.insertedId.toString());  
       }
