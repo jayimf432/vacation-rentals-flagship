@@ -11,41 +11,6 @@ import { propertyData } from '../../data/index.js';
 import { usersData } from '../../data/index.js';
 import validation from '../../validation.js';
 
-// Demo booking endpoint (no auth required for testing)
-router.post('/demo', asyncHandler(async (req, res) => {
-  const { propertyId, propertyName, checkIn, checkOut, guests, user } = req.body;
-  
-  console.log('📅 Demo booking request:', {
-    propertyId,
-    propertyName,
-    checkIn,
-    checkOut,
-    guests,
-    user: user ? user.name : 'Anonymous'
-  });
-  
-  // Mock booking creation
-  const booking = {
-    id: Date.now().toString(),
-    propertyId,
-    propertyName,
-    userId: user ? user.email : 'demo-user',
-    userName: user ? user.name : 'Demo User',
-    checkIn: checkIn || '2024-02-01',
-    checkOut: checkOut || '2024-02-05',
-    guests: guests || 2,
-    totalPrice: Math.floor(Math.random() * 500) + 200,
-    status: 'confirmed',
-    createdAt: new Date().toISOString()
-  };
-  
-  res.status(201).json({ 
-    message: 'Booking confirmed successfully!',
-    booking,
-    note: 'This is a demo booking. In production, this would integrate with payment processing.'
-  });
-}));
-
 // Modern API: Get all bookings (requires auth)
 router.get('/', authenticateToken, asyncHandler(async (req, res) => {
   try {
